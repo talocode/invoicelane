@@ -1,7 +1,15 @@
 {
   "name": "@talocode/invoicelane",
-  "version": "0.2.0",
-  "description": "Turn receipts, invoices and business documents into structured data through one API — schema-first document intelligence",
+  "version": "0.2.1",
+  "description": "Parse invoice and receipt text into JSON: merchant, total, date, currency, and missing fields.",
+  "keywords": [
+    "invoice",
+    "receipt",
+    "invoice-parser",
+    "receipt-parser",
+    "parser",
+    "talocode"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -22,6 +30,14 @@
     "LICENSE"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talocode/invoicelane.git"
+  },
+  "homepage": "https://github.com/talocode/invoicelane#readme",
+  "bugs": {
+    "url": "https://github.com/talocode/invoicelane/issues"
+  },
   "dependencies": {},
   "devDependencies": {
     "@types/node": "^22.10.2",

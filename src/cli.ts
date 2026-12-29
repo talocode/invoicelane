@@ -1,4 +1,5 @@
-import { extractFromText, extractInvoiceFromText, extractReceiptFromText, validateFields, toCsv } from './engine.js'
+#!/usr/bin/env node
+import { extractFromText, validateFields, toCsv } from './engine.js'
 
 function usage() {
   console.error('Usage:')

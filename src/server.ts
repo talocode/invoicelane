@@ -110,7 +110,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
             res,
             400,
             {
-              error: 'OCR/PDF parsing not available in v0.2',
+              error: 'OCR and PDF are not supported yet. Paste the invoice or receipt text.',
               code: 'OCR_NOT_AVAILABLE',
               details: 'Provide text input directly or configure an OCR provider.',
             },
@@ -157,7 +157,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
             res,
             400,
             {
-              error: 'OCR/PDF parsing not available in v0.2',
+              error: 'OCR and PDF are not supported yet. Paste the invoice or receipt text.',
               code: 'OCR_NOT_AVAILABLE',
               details: 'Provide text input directly or configure an OCR provider.',
             },
@@ -203,7 +203,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
             res,
             400,
             {
-              error: 'OCR/PDF parsing not available in v0.2',
+              error: 'OCR and PDF are not supported yet. Paste the invoice or receipt text.',
               code: 'OCR_NOT_AVAILABLE',
               details: 'Provide text input directly or configure an OCR provider.',
             },

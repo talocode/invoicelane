@@ -53,7 +53,7 @@ void describe('server', () => {
     const d = res.data as Record<string, unknown>
     assert.equal(d.ok, true)
     assert.equal(d.service, 'invoicelane')
-    assert.equal(d.version, '0.2.0')
+    assert.equal(d.version, '0.2.1')
   })
 
   void it('GET /v1/invoicelane/pricing returns credits', async () => {

@@ -183,7 +183,7 @@ Total                          $35.00`
       assert.ok(Array.isArray(result.missingFields))
       assert.equal(result.vendor, 'ABC')
       assert.equal(result.engine, 'rules')
-      assert.equal(result.version, '0.2.0')
+      assert.equal(result.version, '0.2.1')
     })
   })
 

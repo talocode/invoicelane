@@ -1,6 +1,6 @@
 import type { ExtractionType, ExtractedDocument, ExtractedItem, ValidateInput, ValidateResult } from './types.js'
 
-export const ENGINE_VERSION = '0.2.0'
+export const ENGINE_VERSION = '0.2.1'
 
 const KNOWN_CURRENCIES: Record<string, string> = {
   '₦': 'NGN',
@@ -150,7 +150,7 @@ function extractInvoiceFromTextImpl(text: string, options?: { currency?: string;
       documentType: 'auto',
       items: [],
       confidence: 0,
-      warnings: ['OCR/PDF parsing not available in v0.2. Use text input or configure an OCR provider.'],
+      warnings: ['OCR and PDF are not supported yet. Paste the invoice or receipt text.'],
       missingFields: ['total', 'currency', 'date'],
       engine: 'rules',
       version: ENGINE_VERSION,
@@ -372,7 +372,7 @@ export function extractFromText(
       documentType: 'auto',
       items: [],
       confidence: 0,
-      warnings: ['OCR/PDF parsing not available in v0.2. Use text input or configure an OCR provider.'],
+      warnings: ['OCR and PDF are not supported yet. Paste the invoice or receipt text.'],
       missingFields: ['total', 'currency', 'date'],
       engine: 'rules',
       version: ENGINE_VERSION,

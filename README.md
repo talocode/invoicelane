@@ -1,31 +1,59 @@
 # InvoiceLane
 
-**Turn receipts, invoices and business documents into structured data through one API.**
+Parse invoice and receipt text into JSON. Merchant, total, date, currency, invoice number, and whether the totals add up.
 
-InvoiceLane is a [Talocode](https://docs.talocode.site) document intelligence product. Send raw text from invoices, receipts, or business documents and receive schema-validated JSON — merchant, total, line items, dates, currency, missing fields, and totals consistency checks.
+No API key. Paste the text. OCR and PDF are not supported yet.
 
-> **v0.2** — Schema-first rule engine. OCR/PDF parsing is not yet supported. Hosted on Talocode Cloud at `/v1/invoicelane/*`.
+```bash
+npx -y @talocode/invoicelane extract --type invoice --text "$(cat <<'EOF'
+Invoice No: INV-001
+Merchant: ABC Ltd
+Date: 2026-07-04
+Total: $1,234.56
+EOF
+)"
+```
+
+That prints the merchant, `INV-001`, `2026-07-04`, `USD`, and `1234.56`.
+
+From code, still no server:
+
+```ts
+import { extractFromText } from '@talocode/invoicelane'
+
+const result = extractFromText(
+  `Invoice No: INV-001
+Merchant: ABC Ltd
+Date: 2026-07-04
+Total: $1,234.56`,
+  { type: 'invoice' },
+)
+
+console.log(result.total) // 1234.56
+```
+
+The hosted API below is optional. It needs a Talocode API key and spends credits.
 
 ---
 
-## Quick Start
+## Install
 
 ```bash
-pnpm install @talocode/invoicelane
+npm install @talocode/invoicelane
 ```
 
-### API Key
+### API key
 
-Set your Talocode API key:
+Only for the hosted client and the server routes:
 
 ```bash
 export TALOCODE_API_KEY=tc_...
 ```
 
-### Start the Server
+### Start the server
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 Server listens on `http://0.0.0.0:3010`.
@@ -88,7 +116,7 @@ Response:
   "missingFields": [],
   "totalsConsistent": true,
   "engine": "rules",
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
 ```
 
@@ -130,19 +158,21 @@ const result = await tc.invoicelane.invoiceExtract({
 
 ---
 
-## CLI Usage
+## CLI
+
+Same parser as the `npx` command above. No API key.
 
 ```bash
-# Extract from invoice text
-invoicelane extract --type invoice --text "Invoice No: INV-001\nTotal: $1,234.56"
+invoicelane extract --type receipt --text "$(cat <<'EOF'
+Receipt #123
+Merchant: Shoprite
+Date: 2026-07-04
+Total: ₦5000
+EOF
+)"
 
-# Extract from receipt text
-invoicelane extract --type receipt --text "Receipt #123\nTotal: $50.00"
-
-# Validate fields
 invoicelane validate --json '{"documentType":"invoice","fields":{"invoiceNumber":"1","total":100,"currency":"USD","date":"2026-07-04"}}'
 
-# Export CSV
 invoicelane csv --json '[{"merchant":"ABC","total":100}]'
 ```
 
@@ -158,7 +188,7 @@ INVOICELANE_ALLOW_LOCAL_UNAUTH=true pnpm dev
 
 ---
 
-## Limitations (v0.2)
+## Limitations (0.2.1)
 
 - **OCR/PDF not supported** — Provide text input directly. If `fileUrl` or `base64` is supplied without text, the API returns a `400 OCR_NOT_AVAILABLE` error.
 - **Deterministic engine** — Pattern-based extraction, not ML. Accuracy depends on input formatting.
